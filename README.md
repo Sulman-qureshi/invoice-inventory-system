@@ -2,7 +2,7 @@
 
 A business management system built with **PHP (PDO) and MySQL** for a wholesale/distribution business: create invoices, track payments, and keep an eye on stock levels with automatic low-stock alerts.
 
-> **Portfolio demo project.** Built as a demonstration of PHP/MySQL development skills. All customers, products, and figures are sample demo data; this was not built for a client.
+> **Portfolio project.** Built as a demonstration of PHP/MySQL development skills. All customers, products, and figures are sample data; this was not built for a client.
 
 ![StockLedger dashboard](docs/screenshot.png)
 
@@ -29,7 +29,7 @@ A business management system built with **PHP (PDO) and MySQL** for a wholesale/
 
 ```
 02-php-invoice-inventory/
-├── preview/                    # Zero-install interactive demo (open index.html)
+├── preview/                    # Zero-install interactive preview (open index.html)
 │   ├── index.html
 │   ├── styles.css
 │   └── app.js
@@ -57,7 +57,7 @@ Open `preview/index.html` in any browser. Invoice search/filter, "Mark Paid", th
 Requires PHP 8.1+ with `pdo_mysql` and MySQL 8 (XAMPP/Laragon also work).
 
 ```bash
-# 1. Create the database and demo data
+# 1. Create the database and sample data
 mysql -u root -p < database/schema.sql
 mysql -u root -p < database/seed.sql
 
@@ -80,6 +80,6 @@ php -S localhost:8000 -t public
 
 **Name:** Invoice & Inventory Management System — PHP & MySQL (Demo Project)
 
-**Description:** A PHP and MySQL business management demo for invoicing and inventory control, featuring invoice creation with automatic stock deduction, payment tracking with overdue detection, low-stock alerts, and a sales dashboard with revenue reporting. Built as a portfolio project to demonstrate PDO prepared statements, relational database design, and transaction-safe stock handling.
+**Description:** A PHP and MySQL business management system for invoicing and inventory control, featuring invoice creation with automatic stock deduction, payment tracking with overdue detection, low-stock alerts, and a sales dashboard with revenue reporting. Built as a portfolio project to demonstrate PDO prepared statements, relational database design, and transaction-safe stock handling.
 
 **Skills:** PHP · MySQL · Back-End Web Development · Database Development · Web Development

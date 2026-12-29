@@ -1,5 +1,5 @@
 -- StockLedger — Invoice & Inventory Management System
--- MySQL 8 schema (portfolio demo project)
+-- MySQL 8 schema (portfolio project)
 
 CREATE DATABASE IF NOT EXISTS stockledger
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

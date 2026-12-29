@@ -1,5 +1,5 @@
 "use strict";
-/* StockLedger — interactive demo preview.
+/* StockLedger — interactive preview.
    In the full PHP/MySQL build this data comes from MySQL via PDO
    (see ../app). Here it is local sample data so the preview runs
    by simply opening index.html. */
@@ -181,7 +181,7 @@ $("#invoiceForm").addEventListener("submit", (e) => {
   e.target.reset();
   renderInvoices();
   renderProducts();
-  toast(`${no} created and stock updated (demo).`);
+  toast(`${no} created and stock updated.`);
 });
 
 renderInvoices();

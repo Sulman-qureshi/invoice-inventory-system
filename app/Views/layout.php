@@ -67,7 +67,7 @@ function layoutHeader(string $title, string $active): void
 function layoutFooter(): void
 {
     ?>
-    <footer class="footer">StockLedger — portfolio demo project built with PHP &amp; MySQL.</footer>
+    <footer class="footer">StockLedger — portfolio project built with PHP &amp; MySQL.</footer>
   </main>
 </div>
 </body>

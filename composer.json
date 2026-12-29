@@ -1,1 +1,1 @@
-{"autoload":{"classmap":["app/","config/"]},"description":"Invoice and inventory management system built with PHP and MySQL (portfolio demo project)","name":"stockledger/invoice-inventory","require":{"ext-pdo":"*","ext-pdo_mysql":"*","php":">=8.1"},"type":"project"}
+{"autoload":{"classmap":["app/","config/"]},"description":"Invoice and inventory management system built with PHP and MySQL (portfolio project)","name":"stockledger/invoice-inventory","require":{"ext-pdo":"*","ext-pdo_mysql":"*","php":">=8.1"},"type":"project"}
