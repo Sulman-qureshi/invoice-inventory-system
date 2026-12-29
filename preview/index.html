@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockLedger — Invoice &amp; Inventory (Demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">SL</div>
+      <div>
+        <div class="brand-name">StockLedger</div>
+        <div class="brand-sub">Invoice &amp; Inventory</div>
+      </div>
+    </div>
+    <div class="nav-label">Overview</div>
+    <nav class="nav">
+      <a class="nav-item active" href="#"><span class="nav-ico">▦</span> Dashboard</a>
+      <a class="nav-item" href="#invoices"><span class="nav-ico">▤</span> Invoices <span class="nav-count">24</span></a>
+      <a class="nav-item" href="#products"><span class="nav-ico">⬢</span> Products</a>
+      <a class="nav-item" href="#"><span class="nav-ico">◉</span> Customers</a>
+    </nav>
+    <div class="nav-label">Manage</div>
+    <nav class="nav">
+      <a class="nav-item" href="#"><span class="nav-ico">⇄</span> Stock Movements</a>
+      <a class="nav-item" href="#"><span class="nav-ico">▥</span> Reports</a>
+      <a class="nav-item" href="#"><span class="nav-ico">⚙</span> Settings</a>
+    </nav>
+    <div class="alert-card">
+      <div class="alert-card-title">⚠ Low stock alert</div>
+      <p><b>4 products</b> are below their reorder level. Restock soon to avoid running out.</p>
+      <button class="btn btn-light btn-sm" type="button" id="viewLowStock">View products</button>
+    </div>
+    <div class="side-user">
+      <div class="avatar">SQ</div>
+      <div>
+        <div class="side-user-name">Sulman Qureshi</div>
+        <div class="side-user-role">Administrator · Demo</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1>Invoice &amp; Inventory Dashboard</h1>
+        <p class="subtitle">Track sales, payments, and stock levels in one place. <span class="demo-tag">Demo data</span></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="search-box">
+          <span class="search-ico">⌕</span>
+          <input id="invoiceSearch" type="text" placeholder="Search invoice no. or customer…">
+        </div>
+        <button class="btn btn-primary" id="newInvoiceBtn" type="button">+ New Invoice</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="card kpi">
+        <div class="kpi-top"><span class="kpi-ico ico-teal">₨</span><span class="badge badge-green">▲ 9.6%</span></div>
+        <div class="kpi-value">PKR 1,284,500</div>
+        <div class="kpi-label">Revenue this month</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-top"><span class="kpi-ico ico-amber">◷</span><span class="badge badge-amber">7 pending</span></div>
+        <div class="kpi-value">PKR 342,800</div>
+        <div class="kpi-label">Outstanding payments</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-top"><span class="kpi-ico ico-sky">▤</span><span class="badge badge-green">▲ 14%</span></div>
+        <div class="kpi-value">186</div>
+        <div class="kpi-label">Invoices issued (30 days)</div>
+      </article>
+      <article class="card kpi">
+        <div class="kpi-top"><span class="kpi-ico ico-red">⚠</span><span class="badge badge-red">Action needed</span></div>
+        <div class="kpi-value">4 items</div>
+        <div class="kpi-label">Below reorder level</div>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <div class="col-main">
+        <section class="card" id="invoices">
+          <div class="card-head">
+            <div>
+              <h2>Recent Invoices</h2>
+              <p class="card-sub" id="invoiceCount">Showing 7 invoices</p>
+            </div>
+            <div class="filter-chips" id="invoiceFilters">
+              <button type="button" class="chip active" data-status="all">All</button>
+              <button type="button" class="chip" data-status="Paid">Paid</button>
+              <button type="button" class="chip" data-status="Pending">Pending</button>
+              <button type="button" class="chip" data-status="Overdue">Overdue</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Invoice</th><th>Customer</th><th>Issued</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="invoiceRows"></tbody>
+            </table>
+            <div class="empty-state" id="invoiceEmpty" hidden>No invoices match your search or filter.</div>
+          </div>
+        </section>
+
+        <section class="card" id="products">
+          <div class="card-head">
+            <div>
+              <h2>Product Stock Levels</h2>
+              <p class="card-sub">Warehouse A · updated just now</p>
+            </div>
+            <span class="badge badge-red" id="lowStockBadge">4 low stock</span>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th>Product</th><th>SKU</th><th>Unit Price</th><th>Stock</th><th>Level</th></tr>
+              </thead>
+              <tbody id="productRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-side">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Monthly Sales</h2>
+              <p class="card-sub">Paid invoices, last 6 months (PKR lakh)</p>
+            </div>
+          </div>
+          <div class="bars" id="salesBars"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Stock Alerts</h2>
+              <p class="card-sub">Products needing restock</p>
+            </div>
+          </div>
+          <ul class="alert-list" id="alertList"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Payment Summary</h2>
+              <p class="card-sub">This month</p>
+            </div>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" class="donut" role="img" aria-label="Payment summary chart">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e7dcc4" stroke-width="15"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#315c46" stroke-width="15"
+                      stroke-dasharray="211 302" transform="rotate(-90 60 60)" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#c47b2a" stroke-width="15"
+                      stroke-dasharray="60 302" stroke-dashoffset="-218" transform="rotate(-90 60 60)" stroke-linecap="round"/>
+              <text x="60" y="58" text-anchor="middle" font-size="17" font-weight="800" fill="#2b2620">70%</text>
+              <text x="60" y="74" text-anchor="middle" font-size="9.5" fill="#776d5f">collected</text>
+            </svg>
+            <ul class="legend-list">
+              <li><i class="dot dot-teal"></i> Paid <b>PKR 941,700</b></li>
+              <li><i class="dot dot-amber"></i> Pending <b>PKR 228,400</b></li>
+              <li><i class="dot dot-slate"></i> Overdue <b>PKR 114,400</b></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">StockLedger — portfolio demo project built with PHP &amp; MySQL · All figures are sample demo data.</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">Create Invoice</h2>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="Close">✕</button>
+    </div>
+    <form id="invoiceForm">
+      <label>Customer name<input required name="customer" type="text" placeholder="e.g. City Mart"></label>
+      <div class="form-row">
+        <label>Product
+          <select name="product" id="productSelect"></select>
+        </label>
+        <label>Quantity<input required name="qty" type="number" min="1" value="10"></label>
+      </div>
+      <div class="form-row">
+        <label>Due in (days)
+          <select name="dueDays"><option value="7">7 days</option><option value="14" selected>14 days</option><option value="30">30 days</option></select>
+        </label>
+        <label>Total (PKR)<input name="total" id="invoiceTotal" type="text" readonly value="0"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" type="submit">Create Invoice</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
